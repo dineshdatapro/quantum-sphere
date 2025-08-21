@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Blotch Sphere</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div id="loading">
+        <div class="spinner"></div>
+        <p>Loading Quantum Blotch Sphere...</p>
+    </div>
+
+    <div id="permission">
+        <div class="content">
+            <h2>Camera Access Required</h2>
+            <p>This application uses your camera to detect hand gestures for controlling the quantum sphere.</p>
+            <p>Please allow camera access when prompted.</p>
+            <button id="startButton">Start Experience</button>
+        </div>
+    </div>
+
+    <canvas id="renderCanvas"></canvas>
+
+    <video id="inputVideo" autoplay playsinline style="display: none;"></video>
+
+    <div id="instructions">
+        <p>Use hand gestures to control the sphere:</p>
+        <ul>
+            <li>Move hands closer/farther to resize</li>
+            <li>Rotate hands to control spinning speed</li>
+            <li>Open/close hands to adjust glow</li>
+        </ul>
+    </div>
+
+    <!-- Third-party libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/three@0.144.0/build/three.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.3.1675469/hands.js"></script>
+
+    <!-- Application scripts -->
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>

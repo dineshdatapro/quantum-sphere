@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Blotch Sphere - Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #fff;
+        }
+        #test-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #111;
+            border-radius: 10px;
+        }
+        button {
+            background: #00eeff;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #00ccdd;
+        }
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        .success {
+            background: rgba(0, 255, 0, 0.2);
+            border: 1px solid green;
+        }
+        .error {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid red;
+        }
+    </style>
+</head>
+<body>
+    <div id="test-container">
+        <h1>Quantum Blotch Sphere - Test</h1>
+        
+        <div class="test-section">
+            <h2>Module Loading Test</h2>
+            <button id="test-modules">Test Module Loading</button>
+            <div id="modules-status" class="status" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Three.js Test</h2>
+            <button id="test-three">Test Three.js</button>
+            <div id="three-status" class="status" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Shader Loading Test</h2>
+            <button id="test-shaders">Test Shader Loading</button>
+            <div id="shaders-status" class="status" style="display: none;"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Full Application Test</h2>
+            <p>Open <a href="index.html" style="color: #00eeff;">index.html</a> to test the full application</p>
+        </div>
+    </div>
+
+    <script type="module">
+        // Test module loading
+        document.getElementById('test-modules').addEventListener('click', async () => {
+            const statusEl = document.getElementById('modules-status');
+            statusEl.style.display = 'block';
+            
+            try {
+                // Test importing modules
+                const utilsModule = await import('./js/utils.js');
+                const sphereModule = await import('./js/sphere.js');
+                const gesturesModule = await import('./js/gestures.js');
+                
+                if (utilsModule && sphereModule && gesturesModule) {
+                    statusEl.className = 'status success';
+                    statusEl.innerHTML = '✓ All modules loaded successfully';
+                } else {
+                    throw new Error('Some modules failed to load');
+                }
+            } catch (error) {
+                statusEl.className = 'status error';
+                statusEl.innerHTML = `✗ Error loading modules: ${error.message}`;
+            }
+        });
+        
+        // Test Three.js
+        document.getElementById('test-three').addEventListener('click', () => {
+            const statusEl = document.getElementById('three-status');
+            statusEl.style.display = 'block';
+            
+            try {
+                if (typeof THREE !== 'undefined') {
+                    // Test basic Three.js functionality
+                    const scene = new THREE.Scene();
+                    const camera = new THREE.PerspectiveCamera(75, 1, 0.1, 1000);
+                    const renderer = new THREE.WebGLRenderer();
+                    
+                    statusEl.className = 'status success';
+                    statusEl.innerHTML = '✓ Three.js loaded and working correctly';
+                } else {
+                    throw new Error('Three.js not found');
+                }
+            } catch (error) {
+                statusEl.className = 'status error';
+                statusEl.innerHTML = `✗ Error with Three.js: ${error.message}`;
+            }
+        });
+        
+        // Test shader loading
+        document.getElementById('test-shaders').addEventListener('click', async () => {
+            const statusEl = document.getElementById('shaders-status');
+            statusEl.style.display = 'block';
+            
+            try {
+                const utilsModule = await import('./js/utils.js');
+                const loadShader = utilsModule.loadShader;
+                
+                if (typeof loadShader !== 'function') {
+                    throw new Error('loadShader function not found');
+                }
+                
+                // Try to load shaders
+                const vertexShader = await loadShader('shaders/vertex.glsl');
+                const fragmentShader = await loadShader('shaders/fragment.glsl');
+                
+                if (vertexShader && fragmentShader) {
+                    statusEl.className = 'status success';
+                    statusEl.innerHTML = '✓ Shaders loaded successfully';
+                } else {
+                    throw new Error('Failed to load shaders');
+                }
+            } catch (error) {
+                statusEl.className = 'status error';
+                statusEl.innerHTML = `✗ Error loading shaders: ${error.message}`;
+            }
+        });
+    </script>
+</body>
+</html>

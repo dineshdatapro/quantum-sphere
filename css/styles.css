@@ -1,0 +1,170 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #000;
+    color: #fff;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+#renderCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#loading {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 100;
+    transition: opacity 0.5s ease-out;
+    /* Hidden by default */
+    opacity: 0;
+    pointer-events: none;
+}
+
+#loading.visible {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.spinner {
+    width: 50px;
+    height: 50px;
+    border: 5px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: #00eeff;
+    animation: spin 1s ease-in-out infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+#permission {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 90;
+    transition: opacity 0.5s ease-out;
+    /* Visible by default */
+    opacity: 1;
+    pointer-events: all;
+}
+
+#permission.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#permission .content {
+    background: rgba(30, 30, 60, 0.9);
+    padding: 30px;
+    border-radius: 10px;
+    text-align: center;
+    max-width: 500px;
+    width: 80%;
+}
+
+#permission h2 {
+    color: #00eeff;
+    margin-bottom: 20px;
+}
+
+#permission p {
+    margin-bottom: 15px;
+    line-height: 1.5;
+}
+
+#startButton {
+    background: #00eeff;
+    color: #000;
+    border: none;
+    padding: 12px 30px;
+    font-size: 16px;
+    border-radius: 30px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold;
+    transition: all 0.3s ease;
+}
+
+#startButton:hover {
+    background: #00ccdd;
+    transform: scale(1.05);
+}
+
+#instructions {
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 15px;
+    border-radius: 10px;
+    max-width: 300px;
+    z-index: 10;
+}
+
+#instructions p {
+    margin-bottom: 10px;
+    font-weight: bold;
+}
+
+#instructions ul {
+    list-style-type: none;
+    padding-left: 10px;
+}
+
+#instructions li {
+    margin-bottom: 8px;
+    position: relative;
+    padding-left: 20px;
+}
+
+#instructions li:before {
+    content: "•";
+    color: #00eeff;
+    position: absolute;
+    left: 0;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+    #instructions {
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+        max-width: none;
+    }
+    
+    #permission .content {
+        width: 90%;
+        padding: 20px;
+    }
+}
