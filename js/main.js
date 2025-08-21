@@ -9,14 +9,22 @@ let clock = new THREE.Clock();
 let animationId;
 
 // DOM elements
-const loadingElement = document.getElementById('loading');
-const permissionElement = document.getElementById('permission');
-const startButton = document.getElementById('startButton');
+let loadingElement, permissionElement, startButton;
 
 // Initialize the application when the page loads
-document.addEventListener('DOMContentLoaded', init);
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM content loaded');
+    loadingElement = document.getElementById('loading');
+    permissionElement = document.getElementById('permission');
+    startButton = document.getElementById('startButton');
+    
+    console.log('DOM elements:', { loadingElement, permissionElement, startButton });
+    
+    init();
+});
 
 async function init() {
+    console.log('Initializing application');
     try {
         // Set up Three.js scene
         setupScene();
@@ -26,6 +34,7 @@ async function init() {
         
         // Show permission screen
         showPermissionScreen();
+        console.log('Application initialized successfully');
     } catch (error) {
         console.error('Error initializing application:', error);
         if (loadingElement) {
@@ -72,7 +81,15 @@ function setupScene() {
 }
 
 function setupEventListeners() {
-    startButton.addEventListener('click', startExperience);
+    if (startButton) {
+        startButton.addEventListener('click', function(event) {
+            console.log('Start button clicked');
+            event.preventDefault();
+            startExperience();
+        });
+    } else {
+        console.error('Start button not found');
+    }
 }
 
 function showPermissionScreen() {
@@ -95,6 +112,7 @@ function hidePermissionScreen() {
 }
 
 async function startExperience() {
+    console.log('Start experience called');
     hidePermissionScreen();
     
     // Show loading screen
@@ -104,15 +122,20 @@ async function startExperience() {
     }
     
     try {
+        console.log('Initializing gesture controller');
         // Initialize gesture controller
         gestureController = new GestureController();
+        console.log('Gesture controller created:', gestureController);
         
+        console.log('Requesting camera access');
         // Request camera access
         const cameraStarted = await gestureController.startCamera();
+        console.log('Camera started:', cameraStarted);
         if (!cameraStarted) {
             throw new Error('Failed to access camera');
         }
         
+        console.log('Initializing quantum sphere');
         // Initialize quantum sphere
         quantumSphere = new QuantumBlotchSphere();
         scene.add(quantumSphere.group);
@@ -132,6 +155,7 @@ async function startExperience() {
             loadingElement.classList.add('hidden');
         }
         
+        console.log('Starting animation loop');
         // Start animation loop
         animate();
     } catch (error) {

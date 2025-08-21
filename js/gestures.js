@@ -1,8 +1,13 @@
 import { throttle } from './utils.js';
 
+// Import Camera from MediaPipe Camera Utils (global import from script tag)
+const Camera = window.Camera;
+
 class GestureController {
     constructor() {
+        console.log('GestureController constructor called');
         this.videoElement = document.getElementById('inputVideo');
+        console.log('Video element:', this.videoElement);
         this.onGestureUpdate = null;
         
         // Hand tracking state
@@ -18,6 +23,7 @@ class GestureController {
     }
     
     async initHands() {
+        console.log('Initializing MediaPipe Hands');
         try {
             // Create MediaPipe Hands instance
             this.hands = new Hands({
@@ -25,6 +31,8 @@ class GestureController {
                     return `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.3.1675469/${file}`;
                 }
             });
+            
+            console.log('Hands instance created:', this.hands);
             
             // Configure hands
             this.hands.setOptions({
@@ -34,14 +42,18 @@ class GestureController {
                 minTrackingConfidence: 0.5
             });
             
+            console.log('Hands options set');
+            
             // Set up results callback
             this.hands.onResults((results) => this.onHandsResults(results));
+            console.log('Hands results callback set');
         } catch (error) {
             console.error('Error initializing MediaPipe Hands:', error);
         }
     }
     
     async startCamera() {
+        console.log('Starting camera');
         try {
             const constraints = {
                 video: {
@@ -51,11 +63,27 @@ class GestureController {
                 }
             };
             
+            console.log('Requesting camera access with constraints:', constraints);
             const stream = await navigator.mediaDevices.getUserMedia(constraints);
-            this.videoElement.srcObject = stream;
+            console.log('Camera access granted');
+            
+            if (this.videoElement) {
+                this.videoElement.srcObject = stream;
+                console.log('Stream assigned to video element');
+            } else {
+                console.error('Video element not found');
+                return false;
+            }
             
             // Start hand tracking
             if (this.hands) {
+                console.log('Starting hand tracking');
+                // Check if Camera class is available
+                if (typeof Camera === 'undefined') {
+                    throw new Error('Camera class not available. Make sure MediaPipe Camera Utils is loaded.');
+                }
+                
+                console.log('Creating Camera instance');
                 const camera = new Camera(this.videoElement, {
                     onFrame: async () => {
                         await this.hands.send({image: this.videoElement});
@@ -63,7 +91,9 @@ class GestureController {
                     width: 1280,
                     height: 720
                 });
+                console.log('Camera instance created, starting');
                 camera.start();
+                console.log('Camera started');
             }
             
             return true;

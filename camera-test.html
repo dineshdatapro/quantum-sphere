@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Camera Access Test</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+            background: #000;
+            color: #fff;
+        }
+        #container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: #111;
+            border-radius: 10px;
+        }
+        button {
+            background: #00eeff;
+            color: #000;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #00ccdd;
+        }
+        .status {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 5px;
+            white-space: pre-wrap;
+        }
+        .success {
+            background: rgba(0, 255, 0, 0.2);
+            border: 1px solid green;
+        }
+        .error {
+            background: rgba(255, 0, 0, 0.2);
+            border: 1px solid red;
+        }
+        #video-container {
+            width: 100%;
+            margin-top: 20px;
+        }
+        video {
+            width: 100%;
+            max-width: 640px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div id="container">
+        <h1>Camera Access Test</h1>
+        
+        <div class="test-section">
+            <h2>Basic Camera Access Test</h2>
+            <button id="test-camera">Test Camera Access</button>
+            <div id="camera-status" class="status" style="display: none;"></div>
+            <div id="video-container"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>MediaPipe Integration Test</h2>
+            <button id="test-mediapipe">Test MediaPipe Integration</button>
+            <div id="mediapipe-status" class="status" style="display: none;"></div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils@0.3.1675466/camera_utils.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.3.1675469/hands.js"></script>
+    
+    <script type="module">
+        // Test basic camera access
+        document.getElementById('test-camera').addEventListener('click', async () => {
+            const statusEl = document.getElementById('camera-status');
+            statusEl.style.display = 'block';
+            
+            try {
+                console.log('Requesting camera access');
+                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
+                console.log('Camera access granted');
+                
+                // Create video element to display the stream
+                const videoContainer = document.getElementById('video-container');
+                videoContainer.innerHTML = '<video autoplay playsinline></video>';
+                const video = videoContainer.querySelector('video');
+                video.srcObject = stream;
+                
+                statusEl.className = 'status success';
+                statusEl.innerHTML = '✓ Camera access granted and stream displayed';
+            } catch (error) {
+                console.error('Camera access error:', error);
+                statusEl.className = 'status error';
+                statusEl.innerHTML = `✗ Camera access error: ${error.message}`;
+            }
+        });
+        
+        // Test MediaPipe integration
+        document.getElementById('test-mediapipe').addEventListener('click', async () => {
+            const statusEl = document.getElementById('mediapipe-status');
+            statusEl.style.display = 'block';
+            
+            try {
+                console.log('Testing MediaPipe integration');
+                
+                // Check if required classes are available
+                if (typeof Hands === 'undefined') {
+                    throw new Error('Hands class not available');
+                }
+                
+                if (typeof Camera === 'undefined') {
+                    throw new Error('Camera class not available');
+                }
+                
+                console.log('MediaPipe classes available');
+                
+                // Test creating Hands instance
+                const hands = new Hands({
+                    locateFile: (file) => {
+                        return `https://cdn.jsdelivr.net/npm/@mediapipe/hands@0.3.1675469/${file}`;
+                    }
+                });
+                
+                console.log('Hands instance created');
+                
+                // Configure hands
+                hands.setOptions({
+                    maxNumHands: 1,
+                    modelComplexity: 1,
+                    minDetectionConfidence: 0.5,
+                    minTrackingConfidence: 0.5
+                });
+                
+                console.log('Hands configured');
+                
+                statusEl.className = 'status success';
+                statusEl.innerHTML = '✓ MediaPipe integration successful';
+            } catch (error) {
+                console.error('MediaPipe integration error:', error);
+                statusEl.className = 'status error';
+                statusEl.innerHTML = `✗ MediaPipe integration error: ${error.message}`;
+            }
+        });
+    </script>
+</body>
+</html>
